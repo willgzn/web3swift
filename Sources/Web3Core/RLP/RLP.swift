@@ -54,7 +54,7 @@ public struct RLP {
     }
 
     internal static func encode(_ data: Data) -> Data? {
-        if data.count == 1 && data.bytes[0] < UInt8(0x80) {
+        if data.count == 1 && Array(data)[0] < UInt8(0x80) {
             return data
         } else {
             guard let length = encodeLength(data.count, offset: UInt8(0x80)) else { return nil }
@@ -108,7 +108,7 @@ public struct RLP {
         encoded.append(prefixData)
         encoded.append(suffixData)
         guard encoded.count == 1 else { return nil }
-        return encoded.bytes[0]
+        return Array(encoded)[0]
     }
 
     internal static func encode(_ elements: [Any?]) -> Data? {
